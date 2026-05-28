@@ -1,0 +1,17 @@
+V14 real cashier fix verification
+
+Changed files:
+- app.js: DB_VERSION=14, stores include suppliers/supplierPayments at openDB time, V14 hard cashier overrides inserted.
+- index.html: cache-busted styles.css?v=14 and app.js?v=14, no-cache meta added.
+- service-worker.js: cache name v14 and network-first strategy.
+- mobile-cashier.html: V14 paid amount/cart quantity override.
+
+Implemented:
+1. Paid amount auto-fills from cart total until user edits it manually.
+2. Cashier products load from IndexedDB, localStorage cache, then Firebase products path.
+3. Bottom customers label becomes الديون.
+4. Manual product button is replaced by فاتورة مباشرة.
+5. Direct invoice modal supports multiple non-stock items with name, price, qty, +/-, keyboard +/-.
+6. Cart supports +/- buttons and keyboard +/-.
+7. Barcode scanner/hardware Enter adds products automatically; duplicate barcode increases quantity.
+8. Mobile responsive CSS patched for cashier and direct invoice modal.
